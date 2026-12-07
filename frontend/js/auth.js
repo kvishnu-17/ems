@@ -20,7 +20,7 @@
 
   function logout() {
     window.localStorage.removeItem(SESSION_KEY);
-    window.location.replace("index.html");
+    window.location.replace("login.html");
   }
 
   window.PeopleAuth = {
@@ -37,7 +37,6 @@
   var password = document.getElementById("password");
   var toggle = document.getElementById("toggle-password");
   var username = document.getElementById("username");
-  var pageNames = ["dashboard.html", "employees.html", "departments.html"];
 
   toggle.addEventListener("click", function () {
     var visible = password.type === "password";
@@ -45,8 +44,6 @@
     toggle.textContent = visible ? "Hide" : "Show";
     toggle.setAttribute("aria-label", visible ? "Hide password" : "Show password");
   });
-
-  if (isAdmin()) window.location.replace("dashboard.html");
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -69,8 +66,7 @@
         mode: "admin-demo",
         username: DEMO_USERNAME
       }));
-      var requestedPage = new URLSearchParams(window.location.search).get("next");
-      window.location.replace(pageNames.indexOf(requestedPage) >= 0 ? requestedPage : "dashboard.html");
+      window.location.replace("dashboard.html");
     } catch (error) {
       errorMessage.textContent = "This browser could not save the demo session. Check local storage settings and try again.";
       errorMessage.hidden = false;

@@ -2,8 +2,7 @@
   "use strict";
   var demo = PeopleAuth.isDemo();
   if (!demo && !PeopleAuth.isAdmin()) {
-    var requestedPage = window.location.pathname.split("/").pop() || "dashboard.html";
-    window.location.replace("login.html?next=" + encodeURIComponent(requestedPage));
+    window.location.replace("login.html");
     return;
   }
   var current = window.location.pathname.split("/").pop() || "dashboard.html";

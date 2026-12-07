@@ -27,8 +27,8 @@ function createAuth(search, values) {
   return { auth: window.PeopleAuth, store, replacements };
 }
 
-function createLogin(search) {
-  const store = new Map();
+function createLogin(search, values) {
+  const store = new Map(Object.entries(values || {}));
   const replacements = [];
   const listeners = {};
   const attributes = {};
@@ -90,7 +90,7 @@ test("only the local admin-demo session is recognized and logout clears it", () 
   assert.equal(auth.isAdmin(), true);
   auth.logout();
   assert.equal(store.has(key), false);
-  assert.deepEqual(replacements, ["index.html"]);
+  assert.deepEqual(replacements, ["login.html"]);
 });
 
 test("arbitrary browser role values do not create an admin demo session", () => {
@@ -100,19 +100,28 @@ test("arbitrary browser role values do not create an admin demo session", () => 
   assert.equal(auth.isAdmin(), false);
 });
 
-test("exact sample credentials create the admin demo session and redirect", () => {
+test("exact sample credentials create the admin demo session and open the dashboard", () => {
   const login = createLogin("?next=employees.html");
   login.nodes.username.value = "vishnu";
   login.nodes.password.value = "1712";
 
   login.submit();
 
-  assert.deepEqual(login.replacements, ["employees.html"]);
+  assert.deepEqual(login.replacements, ["dashboard.html"]);
   assert.deepEqual(JSON.parse(login.store.get("sapPeople.clientDemoSession.v1")), {
     mode: "admin-demo",
     username: "vishnu"
   });
   assert.equal(login.auth.isAdmin(), true);
+});
+
+test("opening the login page always shows the form, even with an existing admin session", () => {
+  const login = createLogin("", {
+    "sapPeople.clientDemoSession.v1": JSON.stringify({ mode: "admin-demo", username: "vishnu" })
+  });
+
+  assert.equal(login.auth.isAdmin(), true);
+  assert.deepEqual(login.replacements, []);
 });
 
 test("incorrect or non-exact credentials show a useful error and do not log in", () => {
