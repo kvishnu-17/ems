@@ -1,0 +1,22 @@
+{
+  "name": "sap-people-employee-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SAP PEOPLE employee management demo with a secure Node.js and SQLite web backend",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "test": "node --test",
+    "check": "node --check backend/server.js && node --check backend/app.js && node --check backend/database.js && node --check backend/demo-data.js && node --check backend/app.test.js && node --check frontend/js/auth.js && node --check frontend/js/data.js && node --check frontend/js/demo.js && node --check frontend/js/shell.js && node --check frontend/js/dashboard.js && node --check frontend/js/employees.js && node --check frontend/js/departments.js && node --check docs/js/auth.js && node --check docs/js/data.js && node --check docs/js/demo.js && node --check docs/js/shell.js && node --check docs/js/dashboard.js && node --check docs/js/employees.js && node --check docs/js/departments.js"
+  },
+  "dependencies": {
+    "dotenv": "16.4.7",
+    "express": "5.1.0",
+    "express-rate-limit": "7.5.0",
+    "express-session": "1.18.2",
+    "helmet": "8.1.0"
+  }
+}
