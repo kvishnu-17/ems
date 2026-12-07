@@ -597,16 +597,6 @@ function createApp(options) {
   app.use("/api/admin", adminApi);
 
   app.use("/api/demo", (req, res) => res.status(405).json({ error: "The public demo is read-only." }));
-  app.get(["/dashboard.html", "/employees.html", "/departments.html"], (req, res, next) => {
-    if (req.query.mode === "demo") return next();
-    const adminId = req.session.adminId;
-    const admin = adminId ? db.prepare("SELECT id FROM admin_users WHERE id = ?").get(adminId) : null;
-    if (!admin) {
-      const page = path.basename(req.path);
-      return res.redirect("/login.html?next=" + encodeURIComponent(page));
-    }
-    return res.sendFile(path.join(FRONTEND_DIR, path.basename(req.path)));
-  });
   app.get("/demo", (req, res) => res.redirect(302, "/dashboard.html?mode=demo"));
 
   app.use("/sap-abap/documentation", express.static(path.join(__dirname, "..", "sap-abap", "documentation"), {

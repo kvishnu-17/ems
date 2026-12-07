@@ -13,7 +13,8 @@
         .join(" ").toLowerCase().indexOf(search.toLowerCase()) >= 0;
     });
     root.innerHTML =
-      (demo ? '<div class="demo-banner"><strong>DEMO MODE · READ ONLY</strong> Sample department details only. Changes and administrator APIs are unavailable here.</div>' : "") +
+      (demo ? '<div class="demo-banner"><strong>PUBLIC DEMO · READ ONLY</strong> Fictional sample department data only. Changes are disabled.</div>' :
+        '<div class="demo-banner"><strong>ADMIN DEMO · LOCAL STORAGE</strong> Changes stay in this browser; this client-side demo is not secure authentication.</div>') +
       '<div class="page-heading"><div><h1>Departments</h1><p>Organize your teams and understand how they’re growing.</p></div>' +
       (demo ? "" : '<div class="heading-actions"><button class="button button-primary" id="add-department" type="button"><span aria-hidden="true">＋</span> Add department</button></div>') +
       '</div><section class="table-panel"><div class="table-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="department-search" type="search" placeholder="Search departments..." value="' + PeopleData.text(search) + '" aria-label="Search departments"></label></div>' +

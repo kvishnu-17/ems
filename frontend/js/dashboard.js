@@ -22,7 +22,8 @@
     var growth = dashboard.growth || [];
     var path = chartPath(growth);
     root.innerHTML =
-      (demo ? '<div class="demo-banner"><strong>DEMO MODE · READ ONLY</strong> You are viewing fictional sample records. Administrator data and write APIs are not available in this demo.</div>' : "") +
+      (demo ? '<div class="demo-banner"><strong>PUBLIC DEMO · READ ONLY</strong> Fictional sample records only. Changes are disabled.</div>' :
+        '<div class="demo-banner"><strong>ADMIN DEMO · LOCAL STORAGE</strong> Changes are saved in this browser only. This client-side demo is not secure authentication.</div>') +
       '<div class="page-heading"><div><h1>People overview</h1><p>Here’s what’s happening with your team today.</p></div><div class="heading-actions"><a class="button button-outline" href="' + PeopleShell.href("employees.html") + '">View employees <span aria-hidden="true">→</span></a></div></div>' +
       '<section class="metric-grid" aria-label="Workforce summary">' +
       metric("♙", "Total employees", dashboard.totalEmployees, "Across all departments") +

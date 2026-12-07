@@ -67,6 +67,10 @@ test("health endpoint returns the backend connection contract", async () => {
 });
 
 test("public demo is read-only and administrator APIs reject unauthenticated callers", async () => {
+  const dashboardPage = await fetch(baseUrl + "/dashboard.html");
+  assert.equal(dashboardPage.status, 200);
+  assert.match(dashboardPage.headers.get("content-type"), /text\/html/i);
+
   const dashboard = await jsonRequest("/api/demo/dashboard");
   assert.equal(dashboard.response.status, 200);
   assert.ok(dashboard.body.totalEmployees > 0);
@@ -103,6 +107,8 @@ test("public demo is read-only and administrator APIs reject unauthenticated cal
     body: JSON.stringify({ role: "admin" })
   });
   assert.equal(fakeRole.response.status, 401);
+  const unauthenticatedRead = await jsonRequest("/api/admin/employees");
+  assert.equal(unauthenticatedRead.response.status, 401);
 });
 
 test("session authentication, CSRF, employee and department CRUD enforce server rules", async () => {
@@ -235,7 +241,7 @@ test("session authentication, CSRF, employee and department CRUD enforce server 
   assert.equal(logout.response.status, 204);
   const afterLogout = await jsonRequest("/api/admin/dashboard", { headers: { Cookie: adminCookie } });
   assert.equal(afterLogout.response.status, 401);
-  const protectedPage = await fetch(baseUrl + "/employees.html", { redirect: "manual" });
-  assert.equal(protectedPage.status, 302);
-  assert.match(protectedPage.headers.get("location"), /login\.html\?next=employees\.html/);
+  const demoPage = await fetch(baseUrl + "/employees.html", { redirect: "manual" });
+  assert.equal(demoPage.status, 200);
+  assert.match(demoPage.headers.get("content-type"), /text\/html/i);
 });

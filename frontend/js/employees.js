@@ -25,7 +25,8 @@
       return String(left || "").localeCompare(String(right || ""), undefined, { numeric: true });
     });
     root.innerHTML =
-      (demo ? '<div class="demo-banner"><strong>DEMO MODE · READ ONLY</strong> Sample employee data only. Changes and administrator APIs are unavailable here.</div>' : "") +
+      (demo ? '<div class="demo-banner"><strong>PUBLIC DEMO · READ ONLY</strong> Fictional sample employee data only. Changes are disabled.</div>' :
+        '<div class="demo-banner"><strong>ADMIN DEMO · LOCAL STORAGE</strong> Changes stay in this browser; this client-side demo is not secure authentication.</div>') +
       '<div class="page-heading"><div><h1>Employees</h1><p>Manage your people and keep their details up to date.</p></div><div class="heading-actions">' +
       (demo ? "" : '<button id="export-csv" class="button button-outline" type="button"><span aria-hidden="true">↓</span> Export CSV</button><button id="add-employee" class="button button-primary" type="button"><span aria-hidden="true">＋</span> Add employee</button>') +
       '</div></div><section class="table-panel"><div class="table-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="employee-search" type="search" placeholder="Search employees..." value="' + PeopleData.text(query) + '" aria-label="Search employees"></label>' +
@@ -35,7 +36,7 @@
       '<select id="sort-select" class="sort-select" aria-label="Sort employees"><option value="name"' + (sortBy === "name" ? " selected" : "") + '>Sort: Name</option><option value="joiningDate"' + (sortBy === "joiningDate" ? " selected" : "") + '>Sort: Join date</option><option value="department"' + (sortBy === "department" ? " selected" : "") + '>Sort: Department</option><option value="employeeId"' + (sortBy === "employeeId" ? " selected" : "") + '>Sort: Employee ID</option></select></div>' +
       '<div class="table-scroll"><table class="data-table"><thead><tr><th>EMPLOYEE</th><th>EMPLOYEE ID</th><th>DEPARTMENT</th><th>JOINING DATE</th><th>STATUS</th><th>' + (demo ? "VIEW" : "ACTIONS") + '</th></tr></thead><tbody>' +
       (filtered.length ? filtered.map(row).join("") : '<tr><td colspan="6"><div class="empty-state"><strong>No employees found</strong>Try changing your search or filters.</div></td></tr>') +
-      '</tbody></table></div><div class="table-footer"><span>Showing ' + filtered.length + ' of ' + employees.length + ' employees</span><span>' + (demo ? "Read-only sample data" : "Saved in SQLite") + '</span></div></section>';
+      '</tbody></table></div><div class="table-footer"><span>Showing ' + filtered.length + ' of ' + employees.length + ' employees</span><span>' + (demo ? "Read-only sample data" : "Saved in this browser") + '</span></div></section>';
     bind();
   }
 
